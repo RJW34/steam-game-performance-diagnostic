@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Generated reports and captures
+output/
+reports/
+captures/
+logs/
+*.log
+*.etl
+*.csv
+*.zip
+*.7z
+*.exe
+*.dll
+
+# Local machine and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+*.token
+*.tokens
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -35,3 +35,11 @@ The CLI consumes an explicit JSON sample. It does not inspect running processes,
 ## Agent Notes
 
 Future agents should preserve the diagnostic-first boundary. Live Windows collectors can be added back as optional read-only plugins once they have mocked tests and clear dependency gates. Mutating optimizers belong in a separate opt-in remediation package.
+
+## Docs
+
+- `docs/AGENT_PROJECT_STATUS.md`
+- `docs/INTEGRATION_CONTRACT.md`
+- `docs/PUBLIC_RELEASE_CHECKLIST.md`
+- `docs/TRUST_BOUNDARIES.md`
+- `docs/WINDOWS_OPTIMIZER_FUTURE.md`

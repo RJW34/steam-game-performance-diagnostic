@@ -27,3 +27,19 @@ def test_public_seed_excludes_mutating_optimizer_modules():
     combined = "\n".join(path.read_text(encoding="utf-8") for path in py_files)
     forbidden = ["winreg.SetValueEx", "winreg.CreateKeyEx", "set_launch_options", "SetThreadAffinityMask"]
     assert not any(token in combined for token in forbidden)
+
+
+def test_agent_facing_docs_stay_present_for_future_public_build_out():
+    root = Path(__file__).resolve().parents[1]
+    required_docs = [
+        "docs/AGENT_PROJECT_STATUS.md",
+        "docs/INTEGRATION_CONTRACT.md",
+        "docs/PUBLIC_RELEASE_CHECKLIST.md",
+        "docs/TRUST_BOUNDARIES.md",
+        "docs/WINDOWS_OPTIMIZER_FUTURE.md",
+        "AGENTS.md",
+    ]
+
+    missing = [relative for relative in required_docs if not (root / relative).is_file()]
+
+    assert missing == []

@@ -11,7 +11,7 @@ from .analyzers.engine import EngineDetector
 from .correlators import SpikeCorrelator
 from .models import ModuleInfo
 from .recommendations import HypothesisGenerator
-from .reporters import JSONReporter, ReportGenerator
+from .reporters import JSONReporter, ReportGenerator, write_optimizer_contract
 
 
 def build_report(sample: dict) -> object:
@@ -105,6 +105,19 @@ def main(argv: list[str] | None = None) -> int:
     sample_parser.add_argument("sample", type=Path)
     sample_parser.add_argument("--output", "-o", type=Path, default=Path("output/sample-report.json"))
 
+    optimizer_parser = subparsers.add_parser(
+        "optimizer-contract",
+        help="Write review-only optimizer recommendations from an sgpd report",
+    )
+    optimizer_parser.add_argument("report", type=Path)
+    optimizer_parser.add_argument(
+        "--output",
+        "-o",
+        type=Path,
+        default=Path("output/optimizer-recommendations.json"),
+    )
+    optimizer_parser.add_argument("--limit", type=int, default=10)
+
     args = parser.parse_args(argv)
     if args.command == "sample-report":
         sample = json.loads(args.sample.read_text(encoding="utf-8"))
@@ -112,6 +125,11 @@ def main(argv: list[str] | None = None) -> int:
         reporter = JSONReporter(args.output.parent)
         saved = reporter.save(report, args.output.name)
         print(saved)
+        return 0
+    if args.command == "optimizer-contract":
+        report = json.loads(args.report.read_text(encoding="utf-8"))
+        write_optimizer_contract(report, args.output, max_recommendations=args.limit)
+        print(args.output)
         return 0
     parser.error("unknown command")
     return 2

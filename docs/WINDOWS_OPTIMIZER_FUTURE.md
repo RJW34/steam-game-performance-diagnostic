@@ -13,3 +13,6 @@ Before a public optimizer repo is safe, it needs:
 - no ABSO/Citadel operational cockpit code
 
 Until those gates exist, this repo should produce recommendations only.
+The current public handoff is `sgpd-optimizer-recommendations/v1` from
+`sgpd optimizer-contract`; it is review-only, carries `mutation_approval=false`,
+and does not authorize an apply path.

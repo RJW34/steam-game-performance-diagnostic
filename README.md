@@ -22,12 +22,14 @@ python -m pip install -e ".[dev]"
 python -m compileall -q steam_game_diagnostic tests
 python -m pytest -q
 python -m steam_game_diagnostic.cli sample-report fixtures/samples/frame_session.json --output output/sample-report.json
+python -m steam_game_diagnostic.cli optimizer-contract output/sample-report.json --output output/optimizer-recommendations.json
 ```
 
 ## CLI
 
 ```bash
 sgpd sample-report fixtures/samples/frame_session.json --output output/sample-report.json
+sgpd optimizer-contract output/sample-report.json --output output/optimizer-recommendations.json
 ```
 
 The CLI consumes an explicit JSON sample. It does not inspect running processes, change Windows settings, edit Steam configuration, or write to the registry.
@@ -35,6 +37,12 @@ The CLI consumes an explicit JSON sample. It does not inspect running processes,
 ## Agent Notes
 
 Future agents should preserve the diagnostic-first boundary. Live Windows collectors can be added back as optional read-only plugins once they have mocked tests and clear dependency gates. Mutating optimizers belong in a separate opt-in remediation package.
+
+`optimizer-contract` emits `sgpd-optimizer-recommendations/v1`, a ranked,
+review-only handoff for future optimizer tooling. It carries
+`mutation_approval=false`, applies no changes, and requires a separate
+owner-approved optimizer package before any Windows, Steam, GPU, process, or game
+setting can change.
 
 ## Docs
 

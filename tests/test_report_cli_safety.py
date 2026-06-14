@@ -16,6 +16,21 @@ def test_cli_generates_read_only_report(tmp_path):
     assert data["engine_info"]["name"] == "Unity"
 
 
+def test_cli_generates_review_only_optimizer_contract(tmp_path):
+    report = tmp_path / "report.json"
+    optimizer = tmp_path / "optimizer.json"
+
+    assert main(["sample-report", "fixtures/samples/frame_session.json", "--output", str(report)]) == 0
+    assert main(["optimizer-contract", str(report), "--output", str(optimizer)]) == 0
+
+    data = json.loads(optimizer.read_text(encoding="utf-8"))
+    assert data["schema_version"] == "sgpd-optimizer-recommendations/v1"
+    assert data["source_schema_version"] == "sgpd-report/v1"
+    assert data["mutation_approval"] is False
+    assert data["applies_changes"] is False
+    assert data["recommendations"]
+
+
 def test_public_seed_excludes_mutating_optimizer_modules():
     root = Path(__file__).resolve().parents[1]
 
@@ -52,7 +67,9 @@ def test_integration_contract_defines_downstream_optimizer_boundary():
 
     required = [
         "sgpd-report/v1",
+        "sgpd-optimizer-recommendations/v1",
         "json sample in and a json diagnostic report out",
+        "ranked recommendation contract out",
         "downstream consumer rules",
         "must not treat hypotheses as applied changes",
         "separate owner-approved optimizer package",

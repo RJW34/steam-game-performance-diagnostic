@@ -1,8 +1,10 @@
 # Integration Contract
 
-The stable public contract is a JSON sample in and a JSON diagnostic report out.
+The stable public contract is a JSON sample in and a JSON diagnostic report out,
+plus a review-only ranked recommendation contract out.
 
 Current report schema version: `sgpd-report/v1`.
+Current optimizer handoff schema version: `sgpd-optimizer-recommendations/v1`.
 
 ## Input Shape
 
@@ -35,10 +37,22 @@ The report contains:
 - ranked hypotheses
 - raw collector/sample values copied under `collector_results`
 
+The optimizer handoff contains:
+
+- `schema_version` with value `sgpd-optimizer-recommendations/v1`
+- source report schema/id
+- `mutation_approval=false`
+- `applies_changes=false`
+- ranked recommendations copied from the report hypotheses
+- review-only suggestion text, evidence, validation method, and rollback notes
+- disallowed action classes for registry, service, Steam, game config, process,
+  affinity, and GPU mutation
+
 ## Downstream Consumer Rules
 
 Downstream tools may consume report JSON as evidence for suggestions, dashboards,
-or dry-run plans, but they must not treat hypotheses as applied changes.
+or dry-run plans, but they must not treat hypotheses as applied changes. The
+optimizer handoff is a recommendation packet only; it is not an apply plan.
 
 A future optimizer must live in a separate owner-approved optimizer package. It
 must be dry-run by default and must include backups, rollback tests, admin

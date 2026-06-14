@@ -54,6 +54,7 @@ def test_agent_facing_docs_stay_present_for_future_public_build_out():
         "docs/TRUST_BOUNDARIES.md",
         "docs/WINDOWS_OPTIMIZER_FUTURE.md",
         "AGENTS.md",
+        "SECURITY.md",
     ]
 
     missing = [relative for relative in required_docs if not (root / relative).is_file()]

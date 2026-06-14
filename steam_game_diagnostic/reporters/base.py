@@ -58,6 +58,7 @@ class DiagnosticReport:
     generated_at: datetime
     diagnostic_duration_s: float
     tool_version: str = "0.1.0"
+    schema_version: str = "sgpd-report/v1"
     system: SystemSnapshot | None = None
     game: GameSnapshot | None = None
     performance: PerformanceSummary | None = None

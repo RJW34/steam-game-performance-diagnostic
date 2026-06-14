@@ -2,6 +2,8 @@
 
 The stable public contract is a JSON sample in and a JSON diagnostic report out.
 
+Current report schema version: `sgpd-report/v1`.
+
 ## Input Shape
 
 ```json
@@ -24,6 +26,7 @@ The stable public contract is a JSON sample in and a JSON diagnostic report out.
 
 The report contains:
 
+- `schema_version` with value `sgpd-report/v1`
 - system/game snapshots when provided
 - frame-time analysis
 - bottleneck analysis
@@ -31,5 +34,24 @@ The report contains:
 - engine info
 - ranked hypotheses
 - raw collector/sample values copied under `collector_results`
+
+## Downstream Consumer Rules
+
+Downstream tools may consume report JSON as evidence for suggestions, dashboards,
+or dry-run plans, but they must not treat hypotheses as applied changes.
+
+A future optimizer must live in a separate owner-approved optimizer package. It
+must be dry-run by default and must include backups, rollback tests, admin
+warnings, and explicit apply commands before any Windows, Steam, GPU, process, or
+game setting can change.
+
+## Disallowed Public Inputs
+
+- no raw ETW traces, PresentMon captures, game-memory dumps, private machine
+  evidence, or user-identifying paths committed to the seed
+- no registry, service, startup, process-priority, CPU-affinity, GPU-state,
+  Steam launch-option, or game-config mutation inputs
+- no optimizer state imported from `windowsoptimizerabso` until its own public
+  dry-run and rollback gates exist
 
 No optimizer action is applied by this contract.

@@ -10,6 +10,7 @@ def test_cli_generates_read_only_report(tmp_path):
 
     assert exit_code == 0
     data = json.loads(output.read_text(encoding="utf-8"))
+    assert data["schema_version"] == "sgpd-report/v1"
     assert "No Windows, Steam, GPU, process, or game settings modified" in data["legal_compliance"]
     assert data["game"]["name"] == "Example Game"
     assert data["engine_info"]["name"] == "Unity"
@@ -43,3 +44,21 @@ def test_agent_facing_docs_stay_present_for_future_public_build_out():
     missing = [relative for relative in required_docs if not (root / relative).is_file()]
 
     assert missing == []
+
+
+def test_integration_contract_defines_downstream_optimizer_boundary():
+    root = Path(__file__).resolve().parents[1]
+    contract = (root / "docs" / "INTEGRATION_CONTRACT.md").read_text(encoding="utf-8").lower()
+
+    required = [
+        "sgpd-report/v1",
+        "json sample in and a json diagnostic report out",
+        "downstream consumer rules",
+        "must not treat hypotheses as applied changes",
+        "separate owner-approved optimizer package",
+        "no raw etw",
+        "no optimizer action is applied",
+    ]
+
+    for phrase in required:
+        assert phrase in contract

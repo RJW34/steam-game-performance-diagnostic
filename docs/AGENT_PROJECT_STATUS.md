@@ -49,3 +49,5 @@ local artifacts and should not be committed.
   dependency gates exist.
 - Keep optimizer integration limited to the JSON report contract in
   `docs/INTEGRATION_CONTRACT.md`.
+- Preserve `schema_version=sgpd-report/v1` in generated reports until a tested
+  migration path exists for downstream consumers.
